@@ -1,0 +1,86 @@
+package day2;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Date;
+import java.text.Format;
+import java.text.SimpleDateFormat;
+
+/**
+ * Servlet implementation class day2task1p1
+ */
+@WebServlet("/day2task1p1")
+public class day2task1p1 extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public day2task1p1() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
+
+	/**
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+// TODO Auto-generated method stub
+//		response.getWriter().append("Served at: ").append(request.getContextPath());
+		
+		//task1
+		
+//		response.setContentType("text/html");
+//		PrintWriter s = response.getWriter();
+//		HttpSession z=request.getSession(true);
+//		
+//		Date createtime=new Date(z.getCreationTime());
+//		Date accesstime=new Date(z.getLastAccessedTime());
+//		String name = "xxxx";
+//		String greeting = "Welcome back";
+//		if(z.isNew()) {
+//			greeting = "welcome";
+//			s.print(name+greeting);
+//			s.print(createtime);
+//			s.print(accesstime);
+//		}
+//		else {
+//			s.print(name+greeting+createtime+accesstime);
+//		}
+		
+		//task2
+		
+//		response.setContentType("text/html");
+//		String z=new String("https://geeksforgeeks.com/");
+//		response.setStatus(response.SC_MOVED_TEMPORARILY);
+//		response.setStatus(response.SC_MOVED_PERMANENTLY);
+//		response.setHeader("Location", z);
+		
+		//task3
+		
+		response.setIntHeader("Refresh", 10);
+		response.setContentType("text/html");
+		Format z=new SimpleDateFormat("dd.MM.yyyy.HH.mm.ss");
+		Date d=new Date();
+		String newDate=z.format(d);
+		PrintWriter out=response.getWriter();
+		out.print(newDate);
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		doGet(request, response);
+	}
+
+}

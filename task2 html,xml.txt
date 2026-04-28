@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1 class="demo"></h1>
+<script>
+var a , b , c;
+c = new DOMParser();
+b="<college><student>"+"<name>mounika</name>"+"<class>java</class>"+"</college></student>"
+a=c.parseFromString(b,"text/xml");
+document.querySelector(".demo").innerHTML=a.getElementsByTagName("name")[0].childNodes[0].nodeValue;
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+package day1practice;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+
+@WebServlet("/day1task1p1")
+public class task2 extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+    public task2() {
+        super();
+    }
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		Cookie z=new Cookie("Name",request.getParameter("name"));
+		
+		z.setMaxAge(60*60*24);
+		
+		response.addCookie(z);
+		response.setContentType("text/html");
+		PrintWriter s = response.getWriter();
+		//day1
+//		s.write("<h1 style='color:red;font-family:Comic Sans MS'>Google Link</h1><br><a href='www.google.com'>Click me</a>");
+//		s.write("<h1 style='color:red;font-family:Comic Sans MS'>Youtube Link</h1><br><a href='www.youtube.com'>Click me</a>");
+		//day2
+//		s.print("<p>request.getParameter('name')</p>");
+//		s.write("<p>request.getParameter('name')</p>");
+		
+		s.write(request.getParameter("name"));		
+		s.close();
+		
+	}
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		doGet(request, response);
+	}
+
+}
